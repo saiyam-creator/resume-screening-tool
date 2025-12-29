@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ResumeAI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: #f9fafb;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        .plan-badge {
+            background: #10b981;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .nav-link:hover {
+            color: #2563eb;
+        }
+        
+        .logout-btn {
+            padding: 8px 16px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .header-section {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .header-section h1 {
+            font-size: 28px;
+            color: #111827;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .header-section p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        
+        .stat-card {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+        
+        .plan-limit-banner {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 10px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .plan-info-left {
+            flex: 1;
+        }
+        
+        .plan-title {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+        
+        .plan-usage {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .upgrade-btn {
+            background: white;
+            color: #2563eb;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .upgrade-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+        }
+        
+        .main-content {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            color: #2563eb;
+            margin: 24px 0 16px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5e7eb;
+            font-weight: 600;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        input[type="file"],
+        select,
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        input[type="file"] {
+            padding: 0;
+            border: 2px dashed #d1d5db;
+            background: #f9fafb;
+            cursor: pointer;
+        }
+        
+        input[type="file"]::file-selector-button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px 0 0 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 16px;
+            transition: all 0.2s;
+        }
+        
+        input[type="file"]::file-selector-button:hover {
+            background: #1d4ed8;
+        }
+        
+        input[type="file"]:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .weights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+        
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .loading.active { display: block; }
+        
+        .spinner {
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid #2563eb;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .results {
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .results.active { display: block; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card-white {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .export-btn {
+            padding: 10px 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: auto;
+            font-size: 14px;
+        }
+        
+        .resume-card {
+            background: #f9fafb;
+            padding: 24px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            border: 1px solid #e5e7eb;
+            position: relative;
+        }
+        
+        .resume-card.blurred {
+            padding-bottom: 80px;
+        }
+        
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .resume-name {
+            font-weight: 700;
+            color: #111827;
+            font-size: 18px;
+        }
+        
+        .resume-score {
+            background: #2563eb;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .info-grid.blur-content {
+            filter: blur(4px);
+            user-select: none;
+            pointer-events: none;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #6b7280;
+            margin-right: 6px;
+        }
+        
+        .keywords-section {
+            margin-top: 16px;
+        }
+        
+        .keywords-section.blur-content {
+            filter: blur(4px);
+            user-select: none;
+            pointer-events: none;
+        }
+        
+        .keyword-category {
+            margin-bottom: 12px;
+        }
+        
+        .category-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+        
+        .keywords-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .keyword-tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .keyword-must {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        
+        .keyword-good {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+        
+        .keyword-bonus {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+        
+        .upgrade-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(255,255,255,0.98) 70%, rgba(255,255,255,0.7));
+            padding: 24px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .upgrade-overlay-text {
+            font-size: 15px;
+            color: #374151;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .upgrade-overlay-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .upgrade-overlay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        
+        .error {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid #fecaca;
+            font-size: 14px;
+        }
+        
+        .error.active { display: block; }
+        
+        .file-info {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+        
+        .help-text {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+        
+        .optional {
+            color: #9ca3af;
+            font-size: 12px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span>📊</span>
+            <span>ResumeAI</span>
+        </div>
+        <div class="nav-right">
+            <div class="user-info">
+                <span class="user-name">{{ user.full_name }}</span>
+                <span class="plan-badge">{{ user.plan }}</span>
+            </div>
+            <a href="/history" class="nav-link">History</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header-section">
+            <h1>Welcome back, {{ user.full_name }}! 👋</h1>
+            <p>{{ user.company_name }}</p>
+            
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-value">{{ stats.total_resumes_screened or 0 }}</div>
+                    <div class="stat-label">Resumes Screened</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ stats.total_sessions or 0 }}</div>
+                    <div class="stat-label">Total Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ plan_info.plan|upper }}</div>
+                    <div class="stat-label">Current Plan</div>
+                </div>
+            </div>
+            
+            <div class="plan-limit-banner">
+                <div class="plan-info-left">
+                    <div class="plan-title">Your Plan: <strong>{{ plan_info.plan|upper }}</strong></div>
+                    {% if plan_info.plan == 'free' %}
+                    <div class="plan-usage">
+                        {{ plan_info.screenings_remaining }} screenings remaining
+                        <span style="font-size: 14px; opacity: 0.8;">({{ plan_info.screenings_used }}/{{ plan_info.screenings_limit }} used)</span>
+                    </div>
+                    {% else %}
+                    <div class="plan-usage">∞ Unlimited screenings</div>
+                    {% endif %}
+                </div>
+                {% if plan_info.plan == 'free' %}
+                <a href="/pricing" class="upgrade-btn">⚡ Upgrade to Pro</a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <h2 style="color: #111827; margin-bottom: 20px; font-size: 22px; font-weight: 700;">🎯 Start New Screening</h2>
+            
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="resumes">📄 Upload Resumes</label>
+                    <input type="file" id="resumes" name="resumes" multiple accept=".pdf,.doc,.docx,.txt" required>
+                    <div class="file-info" id="fileInfo">No files selected</div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="jobRole">💼 Job Role</label>
+                        <select id="jobRole" name="job_role" required>
+                            <option value="">-- Choose Role --</option>
+                            {% for role in job_roles %}
+                            <option value="{{ role }}">{{ role }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="topCount">🔢 Top Results</label>
+                        <input type="number" id="topCount" name="top_count" min="1" value="10" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customSkills">⭐ Additional Skills <span class="optional">(Optional)</span></label>
+                    <input type="text" id="customSkills" name="custom_skills" placeholder="e.g., React, AWS, Docker">
+                </div>
+                
+                <div class="section-title">🔍 Advanced Filters</div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="minExperience">Min Experience (years)</label>
+                        <input type="number" id="minExperience" name="min_experience" min="0" placeholder="e.g., 2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="maxExperience">Max Experience (years)</label>
+                        <input type="number" id="maxExperience" name="max_experience" min="0" placeholder="e.g., 5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="locationFilter">Location Filter</label>
+                        <input type="text" id="locationFilter" name="location_filter" placeholder="e.g., Bangalore">
+                    </div>
+                </div>
+                
+                <div class="section-title">⚖️ Scoring Weights</div>
+                <div class="weights-grid">
+                    <div class="form-group">
+                        <label for="weightMust">Must-Have</label>
+                        <input type="number" id="weightMust" name="weight_must_have" value="3" min="1" max="10">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weightGood">Good-to-Have</label>
+                        <input type="number" id="weightGood" name="weight_good_to_have" value="2" min="1" max="10">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weightBonus">Bonus</label>
+                        <input type="number" id="weightBonus" name="weight_bonus" value="1" min="1" max="10">
+                    </div>
+                </div>
+                
+                <button type="submit" id="submitBtn">🚀 Analyze Resumes</button>
+            </form>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing resumes...</p>
+            </div>
+            
+            <div class="error" id="error"></div>
+            
+            <div class="results" id="results">
+                <div class="stats-grid" id="statsGrid"></div>
+                
+                <div class="results-header">
+                    <h2 style="color: #111827; font-size: 20px; font-weight: 700;">📊 Results</h2>
+                    <button class="export-btn" onclick="exportToExcel()">📥 Export</button>
+                </div>
+                
+                <div id="resumesList"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('uploadForm');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const error = document.getElementById('error');
+        const submitBtn = document.getElementById('submitBtn');
+        const fileInput = document.getElementById('resumes');
+        const fileInfo = document.getElementById('fileInfo');
+        
+        let currentResults = null;
+        let currentJobRole = null;
+        let showBlur = false;
+        
+        fileInput.addEventListener('change', function() {
+            const count = this.files.length;
+            fileInfo.textContent = count > 0 ? `${count} file(s) selected` : 'No files selected';
+        });
+        
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            loading.classList.add('active');
+            results.classList.remove('active');
+            error.classList.remove('active');
+            submitBtn.disabled = true;
+            
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    if (data.upgrade_required) {
+                        error.innerHTML = data.error + ' <a href="/pricing" style="color: #2563eb; text-decoration: underline; font-weight: 600;">Upgrade Now</a>';
+                    } else {
+                        error.textContent = data.error || 'Something went wrong';
+                    }
+                    error.classList.add('active');
+                    loading.classList.remove('active');
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                currentResults = data.top_resumes;
+                currentJobRole = data.job_role;
+                showBlur = data.show_blur || false;
+                
+                displayResults(data);
+                
+            } catch (err) {
+                error.textContent = err.message;
+                error.classList.add('active');
+            } finally {
+                loading.classList.remove('active');
+                submitBtn.disabled = false;
+            }
+        });
+        
+        function displayResults(data) {
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = `
+                <div class="stat-card-white">
+                    <div style="font-size: 28px; font-weight: 700;">${data.stats.total_processed}</div>
+                    <div style="font-size: 13px; opacity: 0.9;">Processed</div>
+                </div>
+                <div class="stat-card-white">
+                    <div style="font-size: 28px; font-weight: 700;">${data.stats.top_shown}</div>
+                    <div style="font-size: 13px; opacity: 0.9;">Top Matches</div>
+                </div>
+                <div class="stat-card-white">
+                    <div style="font-size: 28px; font-weight: 700;">${data.stats.avg_score}</div>
+                    <div style="font-size: 13px; opacity: 0.9;">Avg Score</div>
+                </div>
+                <div class="stat-card-white">
+                    <div style="font-size: 28px; font-weight: 700;">${data.stats.max_score}</div>
+                    <div style="font-size: 13px; opacity: 0.9;">Max Score</div>
+                </div>
+            `;
+            
+            const resumesList = document.getElementById('resumesList');
+            resumesList.innerHTML = '';
+            
+            if (data.top_resumes.length === 0) {
+                resumesList.innerHTML = '<p style="text-align: center; color: #9ca3af;">No matching resumes found</p>';
+            } else {
+                data.top_resumes.forEach((resume, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'resume-card' + (showBlur ? ' blurred' : '');
+                    
+                    const mustHaveTags = (resume.categorized_keywords.must_have || []).map(kw => 
+                        `<span class="keyword-tag keyword-must">${kw}</span>`
+                    ).join('');
+                    
+                    const goodToHaveTags = (resume.categorized_keywords.good_to_have || []).map(kw => 
+                        `<span class="keyword-tag keyword-good">${kw}</span>`
+                    ).join('');
+                    
+                    const bonusTags = (resume.categorized_keywords.bonus || []).map(kw => 
+                        `<span class="keyword-tag keyword-bonus">${kw}</span>`
+                    ).join('');
+                    
+                    card.innerHTML = `
+                        <div class="resume-header">
+                            <div class="resume-name">#${index + 1} ${resume.candidate_name || resume.filename}</div>
+                            <div class="resume-score">⭐ ${resume.score}</div>
+                        </div>
+                        
+                        <div class="info-grid ${showBlur ? 'blur-content' : ''}">
+                            <div class="info-item">
+                                <span style="margin-right: 8px;">📧</span>
+                                <span class="info-label">Email:</span>
+                                <span>${resume.email}</span>
+                            </div>
+                            <div class="info-item">
+                                <span style="margin-right: 8px;">📞</span>
+                                <span class="info-label">Phone:</span>
+                                <span>${resume.phone}</span>
+                            </div>
+                            <div class="info-item">
+                                <span style="margin-right: 8px;">💼</span>
+                                <span class="info-label">Experience:</span>
+                                <span>${resume.experience}</span>
+                            </div>
+                            <div class="info-item">
+                                <span style="margin-right: 8px;">🎓</span>
+                                <span class="info-label">Education:</span>
+                                <span>${resume.education}</span>
+                            </div>
+                            <div class="info-item">
+                                <span style="margin-right: 8px;">📍</span>
+                                <span class="info-label">Location:</span>
+                                <span>${resume.location}</span>
+                            </div>
+                            <div class="info-item">
+                                <span style="margin-right: 8px;">💰</span>
+                                <span class="info-label">Salary:</span>
+                                <span>${resume.salary}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="keywords-section ${showBlur ? 'blur-content' : ''}">
+                            ${mustHaveTags ? `
+                            <div class="keyword-category">
+                                <div class="category-title">Must-Have Skills (${resume.categorized_keywords.must_have.length})</div>
+                                <div class="keywords-list">${mustHaveTags}</div>
+                            </div>` : ''}
+                            
+                            ${goodToHaveTags ? `
+                            <div class="keyword-category">
+                                <div class="category-title">Good-to-Have Skills (${resume.categorized_keywords.good_to_have.length})</div>
+                                <div class="keywords-list">${goodToHaveTags}</div>
+                            </div>` : ''}
+                            
+                            ${bonusTags ? `
+                            <div class="keyword-category">
+                                <div class="category-title">Bonus Skills (${resume.categorized_keywords.bonus.length})</div>
+                                <div class="keywords-list">${bonusTags}</div>
+                            </div>` : ''}
+                        </div>
+                        
+                        ${showBlur ? `
+                        <div class="upgrade-overlay">
+                            <div class="upgrade-overlay-text">🔒 Upgrade to view full candidate details</div>
+                            <a href="/pricing" class="upgrade-overlay-btn">⚡ Upgrade to Pro</a>
+                        </div>` : ''}
+                    `;
+                    
+                    resumesList.appendChild(card);
+                });
+            }
+            
+            results.classList.add('active');
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        async function exportToExcel() {
+            try {
+                const response = await fetch('/api/export', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        resumes: currentResults,
+                        job_role: currentJobRole
+                    })
+                });
+                
+                if (!response.ok) throw new Error('Export failed');
+                
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `resume_analysis_${currentJobRole}_${new Date().toISOString().slice(0,10)}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+            } catch (err) {
+                alert('Export failed: ' + err.message);
+            }
+        }
+        
+        async function logout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+                window.location.href = '/';
+            } catch (err) {
+                window.location.href = '/';
+            }
+        }
+        
+        // Add payment method info tooltip
+        document.addEventListener('DOMContentLoaded', function() {
+            const upgradeBtn = document.querySelector('.upgrade-btn');
+            if (upgradeBtn) {
+                upgradeBtn.title = 'Pay via Card, UPI, Paytm, NetBanking & more';
+            }
+        });
+    </script>
+</body>
+</html>

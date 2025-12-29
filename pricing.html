@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - ResumeAI</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0066ff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-nav {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #d0d0d0;
+            color: #4b4b4b;
+        }
+        
+        .btn-outline:hover {
+            border-color: #0066ff;
+            color: #0066ff;
+        }
+        
+        .btn-primary {
+            background: #0066ff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0052cc;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 50px 60px;
+            background: white;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 16px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .pricing-container {
+            max-width: 1200px;
+            margin: -40px auto 100px;
+            padding: 0 50px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 40px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .pricing-card:hover {
+            border-color: #0066ff;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,102,255,0.1);
+        }
+        
+        .pricing-card.popular {
+            border-color: #0066ff;
+            border-width: 3px;
+            box-shadow: 0 8px 24px rgba(0,102,255,0.15);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0066ff;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 12px;
+        }
+        
+        .plan-description {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 24px;
+            min-height: 44px;
+        }
+        
+        .plan-price {
+            margin-bottom: 8px;
+        }
+        
+        .currency {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111;
+            vertical-align: top;
+        }
+        
+        .amount {
+            font-size: 48px;
+            font-weight: 800;
+            color: #111;
+        }
+        
+        .plan-period {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 32px;
+            min-height: 320px;
+        }
+        
+        .plan-features li {
+            padding: 12px 0;
+            color: #333;
+            font-size: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .plan-features li::before {
+            content: "✓";
+            color: #00c853;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .plan-features li.disabled {
+            opacity: 0.35;
+        }
+        
+        .plan-features li.disabled::before {
+            content: "✕";
+            color: #ff3d00;
+        }
+        
+        .plan-button {
+            width: 100%;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .plan-button.primary {
+            background: #0066ff;
+            color: white;
+        }
+        
+        .plan-button.primary:hover {
+            background: #0052cc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,102,255,0.3);
+        }
+        
+        .plan-button.secondary {
+            background: white;
+            color: #0066ff;
+            border: 2px solid #0066ff;
+        }
+        
+        .plan-button.secondary:hover {
+            background: #f0f7ff;
+        }
+        
+        .payment-methods {
+            text-align: center;
+            padding: 60px 50px;
+            background: white;
+            margin: 60px 0;
+        }
+        
+        .payment-methods h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 40px;
+        }
+        
+        .payment-grid {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .payment-icon {
+            font-size: 48px;
+        }
+        
+        .payment-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .plan-features {
+                min-height: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .hero {
+                padding: 60px 20px 40px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .pricing-container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span>📊</span>
+            <span>ResumeAI</span>
+        </a>
+        <div class="nav-buttons">
+            <a href="/login" class="btn-nav btn-outline">Sign In</a>
+            <a href="/register" class="btn-nav btn-primary">Start Free</a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <h1>Choose Your Plan</h1>
+        <p>Start free, upgrade when you need more power</p>
+    </section>
+    
+    <div class="pricing-container">
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Free</div>
+                <div class="plan-description">Perfect for trying out our platform</div>
+                <div class="plan-price">
+                    <span class="currency">₹</span><span class="amount">0</span>
+                </div>
+                <div class="plan-period">Forever free</div>
+                
+                <ul class="plan-features">
+                    <li>4 screening sessions</li>
+                    <li>10 resumes per session</li>
+                    <li>Basic skill matching</li>
+                    <li>Excel export</li>
+                    <li>Email support</li>
+                    <li class="disabled">Priority support</li>
+                    <li class="disabled">Advanced analytics</li>
+                    <li class="disabled">API access</li>
+                </ul>
+                
+                <a href="/register" class="plan-button secondary">Get Started</a>
+            </div>
+            
+            <!-- Pro Plan -->
+            <div class="pricing-card popular">
+                <div class="popular-badge">MOST POPULAR</div>
+                <div class="plan-name">Pro</div>
+                <div class="plan-description">For growing teams and recruiters</div>
+                <div class="plan-price">
+                    <span class="currency">₹</span><span class="amount">9,999</span>
+                </div>
+                <div class="plan-period">per month</div>
+                
+                <ul class="plan-features">
+                    <li>Unlimited screenings</li>
+                    <li>100 resumes per session</li>
+                    <li>Advanced AI matching</li>
+                    <li>Excel & PDF export</li>
+                    <li>Priority email support</li>
+                    <li>Advanced analytics</li>
+                    <li>Team collaboration (5 users)</li>
+                    <li class="disabled">API access</li>
+                </ul>
+                
+                <button class="plan-button primary" onclick="handleUpgrade('pro')">Start 14-Day Trial</button>
+            </div>
+            
+            <!-- Enterprise Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Enterprise</div>
+                <div class="plan-description">For large organizations with custom needs</div>
+                <div class="plan-price">
+                    <span class="currency">₹</span><span class="amount">29,999</span>
+                </div>
+                <div class="plan-period">per month</div>
+                
+                <ul class="plan-features">
+                    <li>Unlimited everything</li>
+                    <li>Unlimited resumes</li>
+                    <li>Custom AI training</li>
+                    <li>All export formats</li>
+                    <li>Dedicated account manager</li>
+                    <li>Advanced analytics & reports</li>
+                    <li>Unlimited team members</li>
+                    <li>Full API access</li>
+                </ul>
+                
+                <button class="plan-button secondary" onclick="handleUpgrade('enterprise')">Upgrade Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <section class="payment-methods">
+        <h2>Accepted Payment Methods</h2>
+        <div class="payment-grid">
+            <div class="payment-item">
+                <div class="payment-icon">📱</div>
+                <div class="payment-name">Google Pay</div>
+            </div>
+            <div class="payment-item">
+                <div class="payment-icon">💳</div>
+                <div class="payment-name">PhonePe</div>
+            </div>
+            <div class="payment-item">
+                <div class="payment-icon">👛</div>
+                <div class="payment-name">Paytm</div>
+            </div>
+            <div class="payment-item">
+                <div class="payment-icon">🏦</div>
+                <div class="payment-name">UPI</div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Check if user is logged in
+        async function checkLoginStatus() {
+            try {
+                const response = await fetch('/api/check-auth');
+                return response.ok;
+            } catch {
+                return false;
+            }
+        }
+        
+        async function handleUpgrade(plan) {
+            try {
+                // Check login first
+                const isLoggedIn = await checkLoginStatus();
+                if (!isLoggedIn) {
+                    const wantToLogin = confirm('You need to be logged in to upgrade.\n\nClick OK to login now.');
+                    if (wantToLogin) {
+                        sessionStorage.setItem('redirect_after_login', '/pricing');
+                        sessionStorage.setItem('selected_plan', plan);
+                        window.location.href = '/login';
+                    }
+                    return;
+                }
+                
+                // Create order
+                const orderRes = await fetch('/api/create-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ plan: plan })
+                });
+                
+                if (!orderRes.ok) {
+                    const errorData = await orderRes.json();
+                    alert('❌ ' + (errorData.error || 'Failed to create order'));
+                    return;
+                }
+                
+                const orderData = await orderRes.json();
+                
+                // Open Razorpay payment (UPI + Wallets only)
+                const options = {
+                    key: orderData.key_id,
+                    amount: orderData.amount,
+                    currency: orderData.currency,
+                    name: 'ResumeAI',
+                    description: plan.toUpperCase() + ' Plan - ₹' + (orderData.amount / 100),
+                    image: 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
+                    order_id: orderData.order_id,
+                    
+                    // ONLY UPI and Wallets (GPay, PhonePe, Paytm)
+                    method: {
+                        netbanking: false,
+                        card: false,
+                        wallet: true,
+                        upi: true,
+                        emi: false,
+                        paylater: false
+                    },
+                    
+                    handler: async function(response) {
+                        try {
+                            const verifyRes = await fetch('/api/verify-payment', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    order_id: response.razorpay_order_id,
+                                    payment_id: response.razorpay_payment_id,
+                                    signature: response.razorpay_signature,
+                                    plan: plan
+                                })
+                            });
+                            
+                            const result = await verifyRes.json();
+                            
+                            if (result.success) {
+                                alert('🎉 ' + result.message);
+                                window.location.href = '/dashboard';
+                            } else {
+                                alert('❌ ' + result.error);
+                            }
+                        } catch (err) {
+                            alert('❌ Verification failed. Contact support with ID: ' + response.razorpay_payment_id);
+                        }
+                    },
+                    
+                    prefill: {
+                        name: orderData.user_name || '',
+                        email: orderData.user_email || '',
+                        contact: orderData.user_phone || ''
+                    },
+                    
+                    theme: {
+                        color: '#0066ff'
+                    },
+                    
+                    modal: {
+                        ondismiss: function() {
+                            console.log('Payment cancelled');
+                        }
+                    }
+                };
+                
+                const rzp = new Razorpay(options);
+                
+                rzp.on('payment.failed', function(response) {
+                    alert('❌ Payment Failed: ' + response.error.description);
+                });
+                
+                rzp.open();
+                
+            } catch (err) {
+                alert('❌ Error: ' + err.message);
+            }
+        }
+        
+        // Check for redirect after login
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedPlan = sessionStorage.getItem('selected_plan');
+            if (savedPlan) {
+                sessionStorage.removeItem('selected_plan');
+                sessionStorage.removeItem('redirect_after_login');
+                setTimeout(() => handleUpgrade(savedPlan), 500);
+            }
+        });
+    </script>
+</body>
+</html>

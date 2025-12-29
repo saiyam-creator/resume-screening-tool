@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - Smart Resume Screening Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: #ffffff;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            font-size: 15px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #d1d5db;
+            color: #4b5563;
+        }
+        
+        .btn-outline:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 50px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+        
+        .hero .highlight {
+            color: #2563eb;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: #6b7280;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+        
+        .hero-buttons .btn {
+            padding: 14px 32px;
+            font-size: 16px;
+        }
+        
+        .features {
+            background: #f9fafb;
+            padding: 100px 50px;
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            color: #6b7280;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1);
+            transform: translateY(-4px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: #111827;
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        
+        .stats {
+            padding: 100px 50px;
+            background: white;
+        }
+        
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 24px;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .cta {
+            background: #f9fafb;
+            padding: 100px 50px;
+        }
+        
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: white;
+            padding: 60px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .cta h2 {
+            color: #111827;
+            font-size: 36px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        
+        .cta p {
+            color: #6b7280;
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+        
+        .footer {
+            background: #111827;
+            color: #9ca3af;
+            padding: 40px 50px;
+            text-align: center;
+        }
+        
+        .footer p {
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .hero {
+                padding: 60px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .features, .stats, .cta {
+                padding: 60px 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span>📊</span>
+            <span>ResumeAI</span>
+        </div>
+        <div class="nav-buttons">
+            <a href="/login" class="btn btn-outline">Sign In</a>
+            <a href="/register" class="btn btn-primary">Start Free</a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <h1>Screen Resumes <span class="highlight">10x Faster</span><br>with AI-Powered Intelligence</h1>
+        <p>Stop wasting hours manually reviewing resumes. Let our smart AI find the perfect candidates in minutes, not days.</p>
+        <div class="hero-buttons">
+            <a href="/register" class="btn btn-primary">Get Started Free</a>
+            <a href="/pricing" class="btn btn-outline">View Pricing</a>
+        </div>
+    </section>
+    
+    <section class="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>Everything You Need to Hire Better</h2>
+                <p>Powerful features designed for modern recruitment teams</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast Processing</h3>
+                    <p>Screen 100+ resumes in under 2 minutes. Our AI engine processes applications instantly, giving you more time to focus on top candidates.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Keyword Matching</h3>
+                    <p>Advanced algorithms match candidates to job requirements with precision. Weighted scoring ensures you see the most qualified applicants first.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Detailed Analytics</h3>
+                    <p>Get comprehensive insights with skill breakdowns, experience tracking, and detailed scoring reports for every candidate.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Complete History</h3>
+                    <p>Access all your past screenings anytime. Search, filter, and review previous candidates with our powerful history management.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-level encryption protects your data. We're fully compliant with GDPR and industry security standards.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📥</div>
+                    <h3>Easy Export</h3>
+                    <p>Download results to Excel with one click. Share reports with your team and integrate with your existing workflow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="stats-container">
+            <div class="section-header">
+                <h2>Trusted by Forward-Thinking Companies</h2>
+                <p>Join hundreds of teams who are hiring smarter</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Resumes Screened</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Companies</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Time Saved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">User Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Ready to Transform Your Hiring?</h2>
+            <p>Start screening smarter today. No credit card required.</p>
+            <a href="/register" class="btn btn-primary" style="padding: 14px 40px; font-size: 16px;">
+                Start Free Trial
+            </a>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <p>&copy; 2024 ResumeAI. All rights reserved. Built with ❤️ for better hiring.</p>
+    </footer>
+</body>
+</html>
